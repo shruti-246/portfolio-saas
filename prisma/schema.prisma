@@ -39,10 +39,10 @@ model Portfolio {
 model Section {
   id          String       @id @default(uuid())
   name        String
-  order       Int
+  order       Int          @default(0)
   portfolioId String
 
-  portfolio   Portfolio    @relation(fields: [portfolioId], references: [id])
+  portfolio   Portfolio    @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
   items       SectionItem[]
 }
 
@@ -50,11 +50,12 @@ model SectionItem {
   id        String  @id @default(uuid())
   title     String
   content   String
-  order     Int
+  order     Int     @default(0)
   sectionId String
 
-  section   Section @relation(fields: [sectionId], references: [id])
+  section   Section @relation(fields: [sectionId], references: [id], onDelete: Cascade)
 }
+
 
 model PublishedSnapshot {
   id          String   @id @default(uuid())
